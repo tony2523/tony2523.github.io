@@ -62,7 +62,7 @@ a { color: var(--ink); }
 
 .nav-left a {
   text-decoration: none;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   letter-spacing: 0.01em;
   white-space: nowrap;
   transition: opacity 0.2s ease;
@@ -73,7 +73,7 @@ a { color: var(--ink); }
   grid-column: 2;
   justify-self: center;
   text-decoration: none;
-  font-size: 2rem;
+  font-size: 2.0625rem;
   line-height: 1;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -161,7 +161,7 @@ body.menu-open { overflow: hidden; }
 .hero h1 {
   margin: 0;
   font-weight: 400;
-  font-size: clamp(2.75rem, 9vw, 5.2rem);
+  font-size: clamp(2.9rem, 9vw, 5.3rem);
   line-height: 1.08;
   letter-spacing: 0.005em;
 }
@@ -169,7 +169,7 @@ body.menu-open { overflow: hidden; }
 .lead {
   max-width: 63rem;
   margin: 2.1rem auto 0;
-  font-size: clamp(1.2rem, 1.45vw, 1.6rem);
+  font-size: clamp(1.25rem, 0.5rem + 2.2vw, 1.6rem);
   line-height: 1.7;
 }
 
