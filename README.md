@@ -1,101 +1,81 @@
 # tonyhou.com
 
-A static HTML rebuild of [tonyhou.com](https://tonyhou.com), made to replace the
-Squarespace site so it can be hosted for free on **GitHub Pages**.
+Static HTML rebuild of [tonyhou.com](https://tonyhou.com), replacing the old
+Squarespace site with a free, self-contained site on **GitHub Pages**.
+
+**Status:** live at **https://tony2523.github.io** · custom domain `tonyhou.com`
+pending DNS (see below).
 
 ## Files
 
 | File | Purpose |
 |------|---------|
-| `index.html` | The whole page (one screen: header, "Think Imagine Create" hero, links). |
+| `index.html` | The entire page — header, "Think Imagine Create" hero, links. SVG icons and the menu script are inline. |
 | `styles.css` | All styling. |
-| `favicon.ico` / `favicon.png` | Browser tab icon (taken from the original site). |
-| `CNAME` | Tells GitHub Pages to serve the site at `tonyhou.com`. |
-| `.nojekyll` | Disables GitHub's Jekyll processing (serve files exactly as-is). |
+| `favicon.ico` / `favicon.png` | Browser-tab icon (bundled locally — nothing loads from Squarespace). |
+| `.nojekyll` | Tells GitHub Pages to serve the files as-is (no Jekyll build). |
+
+The only external request the page makes is to **Google Fonts** for the EB
+Garamond typeface (see [Font](#font)). Everything else is served from this repo.
 
 ## Preview locally
 
 ```bash
-cd tonyhou-website
 python3 -m http.server 8000
-# then open http://localhost:8000
+# open http://localhost:8000
 ```
 
-## Deploy to GitHub Pages
+## How it's deployed
 
-1. **Create a repo** on GitHub (e.g. `tonyhou-website`). Public repos get Pages free.
-2. **Push these files** to the `main` branch:
-   ```bash
-   cd tonyhou-website
-   git init
-   git add .
-   git commit -m "Static rebuild of tonyhou.com"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/tonyhou-website.git
-   git push -u origin main
-   ```
-3. In the repo: **Settings → Pages**.
-   - **Source:** "Deploy from a branch"
-   - **Branch:** `main` / `/ (root)` → Save
-4. Wait ~1 minute. Your site appears at `https://<your-username>.github.io/tonyhou-website/`.
+- **Repo:** `tony2523.github.io` (a GitHub "user site").
+- **Live branch:** `master` — GitHub Pages publishes from its root automatically.
+- **Backup:** the previous 2019 portfolio site is preserved on the `archive-2019`
+  branch.
 
-## Point tonyhou.com at GitHub Pages
+To publish a change: commit and push to `master`; Pages redeploys in ~1 minute.
 
-The included `CNAME` file already requests `tonyhou.com`. To make it live:
+## Go live on tonyhou.com
 
-1. **Settings → Pages → Custom domain:** enter `tonyhou.com` → Save.
-2. At whoever manages your **DNS for tonyhou.com**, set these records:
+The domain is registered at **GoDaddy** and currently still points at Squarespace.
+To switch it to GitHub Pages:
 
-   **Apex domain (`tonyhou.com`) — four A records:**
-   ```
-   A   @   185.199.108.153
-   A   @   185.199.109.153
-   A   @   185.199.110.153
-   A   @   185.199.111.153
-   ```
-   **(optional, IPv6) four AAAA records:**
-   ```
-   AAAA  @  2606:50c0:8000::153
-   AAAA  @  2606:50c0:8001::153
-   AAAA  @  2606:50c0:8002::153
-   AAAA  @  2606:50c0:8003::153
-   ```
-   **`www` subdomain — one CNAME:**
-   ```
-   CNAME  www  <your-username>.github.io
-   ```
-3. Back in **Settings → Pages**, tick **Enforce HTTPS** once the certificate is issued
-   (can take up to ~24h after DNS propagates).
+**1. Add these DNS records at GoDaddy** (tonyhou.com → DNS → Manage DNS).
+Delete the existing `@` A records that point to Squarespace (`198.x`) first.
 
-## ⚠️ Before you cancel Squarespace — check who owns the domain
+```
+A      @     185.199.108.153
+A      @     185.199.109.153
+A      @     185.199.110.153
+A      @     185.199.111.153
+CNAME  www   tony2523.github.io
+```
 
-- **If `tonyhou.com` is registered through Squarespace Domains:** cancelling the
-  Squarespace *website* subscription is fine, but **do not let the domain
-  registration lapse**. Either keep paying the (small) domain-only fee, or
-  **transfer the domain out** to a registrar like Cloudflare, Namecheap, or
-  Porkbun *first*. Cancelling everything would release the domain.
-- **If the domain is registered elsewhere** (e.g. GoDaddy, Cloudflare): you can
-  cancel Squarespace freely. Just update the DNS records above at that registrar.
+Optional IPv6 — add as `AAAA` records on host `@`:
+`2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
 
-Recommended order: deploy to GitHub Pages → update DNS → confirm the live site
-loads at `tonyhou.com` over HTTPS → *then* cancel the Squarespace site plan.
+**2. Set the custom domain on GitHub:** repo → Settings → Pages → Custom domain →
+`tonyhou.com` → Save. (This recreates a `CNAME` file in the repo.)
 
-## A note on the font
+**3. Enforce HTTPS:** tick the box once GitHub finishes issuing the certificate
+(minutes to a few hours after DNS propagates).
 
-The original uses **Adobe Garamond Pro**, served via Squarespace's Adobe Fonts
-(Typekit) account — which won't work once you leave Squarespace. This rebuild
-uses **EB Garamond** (free, via Google Fonts), the closest faithful match. It
-looks essentially identical.
+**4. Cancel Squarespace** — only after `https://tonyhou.com` loads this site.
+Keep the GoDaddy domain registration; cancel just the Squarespace site plan.
 
-If you want pixel-exact Adobe Garamond Pro:
-1. Create a free [Adobe Fonts](https://fonts.adobe.com) account, make a "Web
-   Project" with Adobe Garamond Pro, and copy its `<link>` embed code.
-2. In `index.html`, replace the Google Fonts `<link>` with your Adobe one.
-3. In `styles.css`, the `--serif` variable already lists `"Adobe Garamond Pro"`
-   first, so it'll be used automatically.
+## Font
+
+The original used **Adobe Garamond Pro** via Squarespace's Adobe Fonts account,
+which stops working off Squarespace. This rebuild uses **EB Garamond** (free, via
+Google Fonts) — a faithful, near-identical match.
+
+For pixel-exact Adobe Garamond Pro: create a free
+[Adobe Fonts](https://fonts.adobe.com) web project with Adobe Garamond Pro, swap
+the Google Fonts `<link>` in `index.html` for the Adobe one. The `--serif`
+variable in `styles.css` already lists `"Adobe Garamond Pro"` first, so it's used
+automatically once available.
 
 ## Editing content
 
-Everything you'd want to change lives in `index.html`:
-- The nav links and social icons are in `<header>`.
-- The headline and paragraph are in `<section class="hero">`.
+Everything editable is in `index.html`:
+- Nav links and social icons — in `<header>`.
+- Headline and paragraph — in `<section class="hero">`.
